@@ -194,7 +194,7 @@ export default function SettingsView({ profile, workspace }: Props) {
               }
             >
               <div className="flex items-center gap-4 px-5 py-5 sm:px-7">
-                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-3 to-brand text-2xl font-bold text-white ring-4 ring-surface-2">
+                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-2 text-2xl font-bold text-white ring-4 ring-surface-2">
                   {(name || profile.name).slice(0, 1).toUpperCase()}
                 </span>
                 <div className="min-w-0">

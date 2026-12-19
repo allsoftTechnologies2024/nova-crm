@@ -13,13 +13,7 @@ export default function ProductCollage({ compact = false }: { compact?: boolean 
           <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-brand">Pipeline</span>
         </div>
         <svg viewBox="0 0 300 90" className="mt-3 h-24 w-full" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="pc-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.25" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M0 70 C 30 70, 40 30, 70 35 S 110 75, 140 60 S 190 20, 220 30 S 270 70, 300 40 L300 90 L0 90Z" fill="url(#pc-fill)" />
+          <path d="M0 70 C 30 70, 40 30, 70 35 S 110 75, 140 60 S 190 20, 220 30 S 270 70, 300 40 L300 90 L0 90Z" fill="#fff" fillOpacity={0.12} />
           <path d="M0 55 C 30 45, 45 75, 75 65 S 120 15, 150 30 S 200 70, 230 50 S 275 10, 300 20" fill="none" stroke="#f5a3bd" strokeWidth="3" strokeLinecap="round" />
           <circle cx="230" cy="50" r="6" fill="#ec7c9e" stroke="#fff" strokeWidth="3" />
         </svg>

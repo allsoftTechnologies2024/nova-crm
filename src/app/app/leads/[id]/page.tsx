@@ -10,11 +10,13 @@ export const metadata = { title: 'Lead' };
 export default async function LeadPage({ params }: PageProps<'/app/leads/[id]'>) {
   const auth = await requirePage('lead:read');
   const { id } = await params;
-  const lead = await getLead(auth, id).catch((err) => {
-    if (err instanceof HttpError && err.status === 404) notFound();
-    throw err;
-  });
-  const assignees = auth.can('lead:assign') ? await assigneeOptions(auth) : [];
+  const [lead, assignees] = await Promise.all([
+    getLead(auth, id).catch((err) => {
+      if (err instanceof HttpError && err.status === 404) notFound();
+      throw err;
+    }),
+    auth.can('lead:assign') ? assigneeOptions(auth) : Promise.resolve([]),
+  ]);
 
   return (
     <LeadDetail

@@ -83,7 +83,7 @@ export default function TopBar({ orgName, user, ai }: Props) {
           </Link>
         )}
         <Link href="/app/settings" className="flex items-center gap-2.5" aria-label="Your profile">
-          <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand-3 to-brand text-sm font-bold text-white ring-4 ring-surface-2 sm:size-11">
+          <span className="grid size-10 place-items-center rounded-full bg-brand-2 text-sm font-bold text-white ring-4 ring-surface-2 sm:size-11">
             {user.name.slice(0, 1).toUpperCase()}
           </span>
           <span className="hidden leading-tight xl:block">

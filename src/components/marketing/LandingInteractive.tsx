@@ -239,7 +239,6 @@ export function FeatureSlider() {
           {FEATURES.map(({ icon: Icon, bg, title, text }) => (
             <article key={title} className="group w-60 shrink-0 snap-start sm:w-64">
               <div className={`poster relative grid aspect-square place-items-center ${bg}`}>
-                <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(white_1.5px,transparent_1.5px)] [background-size:18px_18px]" />
                 <span className="relative grid size-24 place-items-center rounded-full bg-white text-ink transition duration-500 group-hover:scale-110 group-hover:rotate-6">
                   <Icon className="size-10" strokeWidth={1.5} />
                 </span>

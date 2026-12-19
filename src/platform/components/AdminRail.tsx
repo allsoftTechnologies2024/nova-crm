@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { BrandMark } from '@/components/ui';
+import NavIcon from '@/components/ui/NavIcon';
 import { api } from '@/lib/client';
 import { ADMIN_SIDEBAR_COOKIE } from '@/platform/prefs';
 
@@ -83,7 +84,7 @@ export default function AdminRail({ defaultOpen }: { defaultOpen: boolean }) {
         <nav className={`flex flex-1 flex-col gap-2 ${open ? '' : 'items-center'}`}>
           {ITEMS.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-label={label} aria-current={active(pathname, href) ? 'page' : undefined} className={row(active(pathname, href))}>
-              <Icon className="size-5 shrink-0" strokeWidth={2.2} />
+              <NavIcon icon={Icon} className="size-5 shrink-0" strokeWidth={2.2} />
               {open ? <span className="truncate text-sm font-semibold">{label}</span> : <span className={TIP}>{label}</span>}
             </Link>
           ))}
@@ -104,7 +105,7 @@ export default function AdminRail({ defaultOpen }: { defaultOpen: boolean }) {
             aria-current={active(pathname, href) ? 'page' : undefined}
             className={`flex w-[68px] shrink-0 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[10px] font-semibold ${active(pathname, href) ? 'bg-brand-2 text-white' : 'text-white/60'}`}
           >
-            <Icon className="size-5" />
+            <NavIcon icon={Icon} className="size-5" />
             {short}
           </Link>
         ))}

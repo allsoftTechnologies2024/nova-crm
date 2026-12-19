@@ -61,7 +61,7 @@ export default function LeadDetail({ lead: initial, assignees, perms }: Props) {
 
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4 max-sm:rounded-3xl max-sm:bg-surface max-sm:p-5 max-sm:text-center max-sm:shadow-soft sm:mb-6">
         <div className="min-w-0 max-sm:w-full">
-          <span className="mx-auto mb-3 grid size-16 place-items-center rounded-full bg-gradient-to-br from-brand-3 to-brand text-2xl font-bold text-white sm:hidden">
+          <span className="mx-auto mb-3 grid size-16 place-items-center rounded-full bg-brand-2 text-2xl font-bold text-white sm:hidden">
             {leadTitle(lead).slice(0, 1).toUpperCase()}
           </span>
           <h1 className="flex items-center gap-3 text-xl font-semibold tracking-tight max-sm:justify-center sm:text-2xl">
@@ -326,7 +326,7 @@ function Timeline({ lead, canAdd, onLead }: { lead: LeadDTO; canAdd: boolean; on
           <li key={a.id} className="relative">
             <span
               className={`absolute -left-[29px] grid size-4.5 place-items-center rounded-full text-[10px] ring-4 ring-surface ${
-                a.type === 'ai' ? 'bg-gradient-to-br from-brand to-brand-2 text-white' : 'bg-surface-2 text-muted'
+                a.type === 'ai' ? 'bg-brand-2 text-white' : 'bg-surface-2 text-muted'
               }`}
             >
               {ACTIVITY_ICON[a.type] ?? '•'}

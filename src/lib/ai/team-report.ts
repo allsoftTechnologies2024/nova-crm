@@ -120,9 +120,11 @@ export async function latestReports(auth: AuthContext) {
   if (!auth.can('activity:view_all')) return {};
   await connectDB();
   const out: Partial<Record<Period, TeamReportDTO>> = {};
-  for (const period of Object.keys(PERIODS) as Period[]) {
-    const r = await TeamReport.findOne({ orgId: auth.org.id, period }).sort({ createdAt: -1 }).lean();
-    if (r) out[period] = toDTO(r);
-  }
+  await Promise.all(
+    (Object.keys(PERIODS) as Period[]).map(async (period) => {
+      const r = await TeamReport.findOne({ orgId: auth.org.id, period }).sort({ createdAt: -1 }).lean();
+      if (r) out[period] = toDTO(r);
+    })
+  );
   return out;
 }

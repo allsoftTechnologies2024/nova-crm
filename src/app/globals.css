@@ -52,14 +52,14 @@
   }
 
   --animate-fade-up: fade-up 0.4s ease-out both;
-  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
+    0%, 100% { background-color: #ffffff; }
+    50% { background-color: #f8e6e3; }
   }
 
   /* Mobile bottom sheets */
@@ -97,16 +97,13 @@ button, a, [role='option'] { touch-action: manipulation; }
   .btn-danger { @apply bg-rose-50 text-rose-600 hover:bg-rose-100; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset; }
   .pill { @apply inline-flex items-center rounded-full bg-brand-2/12 px-3 py-1 text-[11px] font-semibold text-brand-2; }
-  .text-gradient { @apply bg-gradient-to-r from-brand to-brand-2 bg-clip-text text-transparent; }
   /* Black "hero" surface (overview card, AI panels) */
   .panel-brand { @apply rounded-3xl bg-brand text-white shadow-float; }
   .panel-pink { @apply rounded-3xl bg-brand-2 text-white shadow-[0_18px_40px_-16px_rgb(196_50_31/0.6)]; }
-  /* AI surfaces: faint warm wash with a ring */
-  .ai-border { @apply bg-gradient-to-br from-brand/[0.07] via-surface to-brand-2/[0.06] ring-1 ring-brand/15 shadow-soft; }
-  .ai-shimmer {
-    background: linear-gradient(90deg, transparent, rgb(196 50 31 / 0.12), transparent) 0 0 / 200% 100%;
-    @apply animate-shimmer;
-  }
+  /* AI surfaces: solid warm tint with a ring */
+  .ai-border { @apply bg-[#fbf6f5] ring-1 ring-brand/15 shadow-soft; }
+  /* Busy state: pulses between two solid colours */
+  .ai-shimmer { @apply animate-shimmer; }
   /* Rounded square holding an icon (the floating badges from the dashboard cards) */
   .icon-tile { @apply grid place-items-center rounded-2xl bg-brand text-white shadow-float; }
 

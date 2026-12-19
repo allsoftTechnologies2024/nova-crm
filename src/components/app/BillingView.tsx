@@ -206,7 +206,7 @@ export default function BillingView({ plans, current, usage, payments, configure
           const featured = plan.popular;
           return (
             <div key={id} className={`relative flex w-[82%] shrink-0 snap-center flex-col rounded-3xl p-5 md:w-auto md:rounded-2xl ${featured ? 'ai-border shadow-xl shadow-brand/10' : 'card'}`}>
-              {featured && <span className="absolute -top-2.5 left-5 rounded-full bg-gradient-to-r from-brand to-brand-2 px-2 py-0.5 text-[11px] font-medium text-white">Most popular</span>}
+              {featured && <span className="absolute -top-2.5 left-5 rounded-full bg-brand-2 px-2 py-0.5 text-[11px] font-medium text-white">Most popular</span>}
               <h3 className="font-semibold">{plan.name}</h3>
               <p className="mt-1 text-xs text-muted">{plan.tagline}</p>
               <p className="mt-4 text-3xl font-semibold tracking-tight">

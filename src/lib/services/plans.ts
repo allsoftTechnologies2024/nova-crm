@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { revalidatePath } from 'next/cache';
 import { connectDB } from '@/lib/db';
 import { LOCK_PLAN_KEY, fromStoredLimit, type Plan, type PlanSource, type PlanStatus } from '@/lib/plans';
@@ -10,8 +11,8 @@ import { PlatformSettings } from '@/models/PlatformSettings';
 // platform console bumps `catalogVersion` in the database; each request does one tiny indexed lookup of
 // that number and reloads when it differs — so every server (and every Next.js module copy) is current.
 // The cache lives on globalThis so API routes and pages in the same process share it.
-type Cache = { version: number; plans: Plan[]; settings: Settings };
-const store = globalThis as unknown as { __planCatalog?: Cache | null };
+export type PlanCatalog = { version: number; plans: Plan[]; settings: Settings };
+const store = globalThis as unknown as { __planCatalog?: PlanCatalog | null };
 
 export interface Settings {
   trial: { enabled: boolean; planKey: string; days: number };
@@ -75,7 +76,9 @@ export const toPlan = (p: PlanDoc): Plan => ({
   sortOrder: p.sortOrder ?? 0,
 });
 
-async function load(): Promise<Cache> {
+// cache(): one version check per page render, however many callers need plans or settings. Route handlers
+// aren't memoized, so they always re-check (e.g. right after invalidatePlans).
+export const planCatalog = cache(async (): Promise<PlanCatalog> => {
   await connectDB();
   const stamp = await PlatformSettings.findOne({ key: 'global' }, { catalogVersion: 1 }).lean();
   const cached = store.__planCatalog;
@@ -87,7 +90,7 @@ async function load(): Promise<Cache> {
     (await PlatformSettings.findOne({ key: 'global' }).lean()) ??
     (await PlatformSettings.findOneAndUpdate({ key: 'global' }, { $setOnInsert: { key: 'global' } }, { upsert: true, new: true }).lean());
   const plans = (await PlanModel.find().sort({ sortOrder: 1, priceMonthly: 1 }).lean()).map(toPlan);
-  const cache: Cache = {
+  const catalog: PlanCatalog = {
     version: s?.catalogVersion ?? 0,
     plans,
     settings: {
@@ -99,9 +102,9 @@ async function load(): Promise<Cache> {
       },
     },
   };
-  store.__planCatalog = cache;
-  return cache;
-}
+  store.__planCatalog = catalog;
+  return catalog;
+});
 
 // Call after any plan or trial/fallback change (platform console).
 export async function invalidatePlans() {
@@ -115,13 +118,13 @@ export async function invalidatePlans() {
 }
 
 export async function allPlans() {
-  return (await load()).plans;
+  return (await planCatalog()).plans;
 }
 export async function getSettings() {
-  return (await load()).settings;
+  return (await planCatalog()).settings;
 }
 export async function getPlan(key: string) {
-  return (await load()).plans.find((p) => p.id === key) ?? null;
+  return (await planCatalog()).plans.find((p) => p.id === key) ?? null;
 }
 
 // Plans customers can see and buy (pricing page + Billing).
@@ -130,22 +133,24 @@ export async function publicPlans() {
 }
 
 // The plan workspaces drop to when nothing else applies; null = lock them (also if the plan is missing or disabled).
-export async function fallbackPlan() {
-  const { plans, settings } = await load();
+const fallbackFrom = ({ plans, settings }: PlanCatalog) => {
   const plan = plans.find((p) => p.id === settings.fallbackPlanKey);
   return plan?.active ? plan : null;
+};
+export async function fallbackPlan() {
+  return fallbackFrom(await planCatalog());
 }
 
 // The plan a workspace actually runs on right now, plus a description of its state for the UI.
-export async function effectivePlan(org: { plan?: string | null; planExpiresAt?: Date | null; planSource?: string | null }): Promise<{ plan: Plan; status: PlanStatus }> {
-  const assigned = org.plan ? await getPlan(org.plan) : null;
+export function effectivePlan(org: { plan?: string | null; planExpiresAt?: Date | null; planSource?: string | null }, catalog: PlanCatalog): { plan: Plan; status: PlanStatus } {
+  const assigned = catalog.plans.find((p) => p.id === org.plan) ?? null;
   const source = (org.planSource as PlanSource) || 'free';
   const expiresAt = org.planExpiresAt ? new Date(org.planExpiresAt) : null;
   const expired = Boolean(expiresAt && expiresAt <= new Date());
   // A dated plan (trial / paid / admin grant) runs until it expires; an undated plan runs indefinitely.
   // A plan that was never paid for or granted ('free' source) stops working once the platform disables it.
   const usable = Boolean(assigned && !expired && (assigned.active || source !== 'free'));
-  const fallback = usable ? null : await fallbackPlan();
+  const fallback = usable ? null : fallbackFrom(catalog);
   const plan = usable ? assigned! : (fallback ?? LOCKED_PLAN);
   const daysLeft = expiresAt && !expired ? Math.max(0, Math.ceil((expiresAt.getTime() - Date.now()) / 86_400_000)) : null;
   return {

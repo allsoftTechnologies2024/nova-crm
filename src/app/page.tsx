@@ -46,7 +46,7 @@ const initials = (name: string) =>
 function TeamRow({ reverse = false }: { reverse?: boolean }) {
   const people = reverse ? [...TEAM].reverse() : TEAM;
   return (
-    <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+    <div className="overflow-hidden">
       <div className={`flex w-max gap-4 py-3 ${reverse ? 'animate-marquee-rev' : 'animate-marquee'}`}>
         {[...people, ...people].map(([name, role, bg], i) => (
           <div key={i} className={`flex shrink-0 flex-col justify-between rounded-[20px] p-3 shadow-[0_14px_30px_-18px_rgb(0_0_0/0.4)] ${bg} size-24 sm:size-28`} style={{ marginTop: `${(i * 37) % 28}px` }}>

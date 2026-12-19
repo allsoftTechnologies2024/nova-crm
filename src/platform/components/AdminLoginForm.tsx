@@ -40,10 +40,7 @@ export default function AdminLoginForm() {
   return (
     <div className="grid min-h-screen bg-[#f7f6f4] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       {/* Console panel */}
-      <aside
-        className="relative hidden flex-col justify-between overflow-hidden bg-[#151515] p-12 text-white lg:flex"
-        style={{ backgroundImage: 'radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
-      >
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#151515] p-12 text-white lg:flex">
         <div className="flex items-center gap-3">
           <BrandMark inverted className="size-11 shrink-0" />
           <div className="leading-tight">

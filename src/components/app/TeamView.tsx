@@ -71,7 +71,7 @@ export default function TeamView({ members, me, myRole, canManage, assignable, s
         {members.map((m) => (
           <li key={m.id} className={`card p-4 ${m.active ? '' : 'opacity-60'}`}>
             <div className="flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-3 to-brand text-sm font-bold text-white">{m.name.slice(0, 1).toUpperCase()}</span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-2 text-sm font-bold text-white">{m.name.slice(0, 1).toUpperCase()}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">
                   {m.name} {m.id === me && <span className="text-xs text-muted">(you)</span>}

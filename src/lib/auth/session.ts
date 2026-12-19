@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { connectDB } from '@/lib/db';
 import { HttpError, forbidden } from '@/lib/http';
 import type { Plan, PlanId, PlanStatus } from '@/lib/plans';
-import { effectivePlan } from '@/lib/services/plans';
+import { effectivePlan, planCatalog } from '@/lib/services/plans';
 import { can, type Permission, type Role } from '@/lib/rbac';
 import { Organization } from '@/models/Organization';
 import { User } from '@/models/User';
@@ -51,9 +51,10 @@ export const getAuth = cache(async (): Promise<AuthContext | null> => {
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
   if (!session) return null;
   await connectDB();
-  const [user, org] = await Promise.all([
+  const [user, org, catalog] = await Promise.all([
     User.findOne({ _id: session.userId, orgId: session.orgId, active: true }).lean(),
     Organization.findById(session.orgId).lean(),
+    planCatalog(),
   ]);
   if (!user || !org) return null;
   // A password change/reset signs out every session issued before it.
@@ -61,7 +62,7 @@ export const getAuth = cache(async (): Promise<AuthContext | null> => {
   // A suspended workspace locks out its members (support sessions from the platform console still work).
   if (org.suspended && !session.impersonator) return null;
   const role = user.role as Role;
-  const { plan: base, status: planStatus } = await effectivePlan(org);
+  const { plan: base, status: planStatus } = effectivePlan(org, catalog);
   const o = org.limitOverrides;
   return {
     user: { id: String(user._id), name: user.name, email: user.email, role },

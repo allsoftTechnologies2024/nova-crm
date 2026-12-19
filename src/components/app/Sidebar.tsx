@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { BrandMark, Modal } from '@/components/ui';
+import NavIcon from '@/components/ui/NavIcon';
 import { SIDEBAR_COOKIE, api } from '@/lib/client';
 
 const ITEMS = [
@@ -91,7 +92,7 @@ export default function Sidebar({ nav, orgName, defaultOpen, user, quickAdd }: P
             const active = isActive(pathname, href);
             return (
               <Link key={key} href={href} aria-label={label} aria-current={active ? 'page' : undefined} className={row(active)}>
-                <Icon className="size-5 shrink-0" strokeWidth={2.2} />
+                <NavIcon icon={Icon} className="size-5 shrink-0" strokeWidth={2.2} />
                 {open ? <span className="truncate text-sm font-semibold">{label}</span> : <span className={TIP}>{label}</span>}
               </Link>
             );
@@ -190,7 +191,7 @@ function MobileTabBar({
     return (
       <Link key={key} href={href} aria-current={active ? 'page' : undefined} className={tab(active)}>
         <span className={pill(active)}>
-          <Icon className="size-[22px]" strokeWidth={active ? 2.4 : 2} />
+          <NavIcon icon={Icon} className="size-[22px]" strokeWidth={active ? 2.4 : 2} />
         </span>
         {short}
       </Link>

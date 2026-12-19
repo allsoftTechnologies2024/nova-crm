@@ -64,15 +64,9 @@ export default function OverviewCard({ months, openValue, wonValue }: { months: 
 
       <div ref={chart} className="relative mt-3 touch-pan-y" onPointerDown={scrub} onPointerMove={scrub}>
         <svg viewBox={`0 0 ${W} ${H}`} className="h-36 w-full overflow-visible sm:h-40" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="ov-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.22" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
           {/* highlighted month band */}
           <rect x={x(sel) - 22} y={0} width={44} height={H} rx={18} fill="#fff" fillOpacity={0.12} />
-          <path d={`${secondary} L ${W} ${H} L 0 ${H} Z`} fill="url(#ov-fill)" />
+          <path d={`${secondary} L ${W} ${H} L 0 ${H} Z`} fill="#fff" fillOpacity={0.1} />
           <path d={secondary} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={2} vectorEffect="non-scaling-stroke" />
           <path d={line} fill="none" stroke="#ff7a63" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>

@@ -9,11 +9,11 @@ import { STATUS_META, leadTitle, type LeadDTO, type LeadStatus } from '@/lib/lea
 type Activity = { id: string; leadId: string; lead: string; text: string; by: string; at: string };
 type Stage = { status: LeadStatus; label: string; count: number };
 
-const AVATAR_TONES = ['from-stone-300 to-stone-500', 'from-amber-300 to-orange-400', 'from-emerald-300 to-teal-400', 'from-rose-300 to-pink-400', 'from-red-300 to-rose-500'];
+const AVATAR_TONES = ['bg-stone-500', 'bg-orange-600', 'bg-teal-600', 'bg-pink-600', 'bg-rose-700'];
 const toneOf = (name: string) => AVATAR_TONES[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_TONES.length];
 
 function Avatar({ name }: { name: string }) {
-  return <span className={`grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br ${toneOf(name)} text-sm font-bold text-white`}>{name.slice(0, 1).toUpperCase()}</span>;
+  return <span className={`grid size-10 shrink-0 place-items-center rounded-full ${toneOf(name)} text-sm font-bold text-white`}>{name.slice(0, 1).toUpperCase()}</span>;
 }
 
 // Right-hand column: team activity / due follow-ups tabs + pipeline mix.
